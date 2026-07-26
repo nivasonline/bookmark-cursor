@@ -86,44 +86,42 @@ export default function BookmarksVaultPage() {
   );
 
   return (
-    <div className="min-h-screen flex flex-col bg-[#090d16] text-gray-100">
+    <div className="min-h-full flex flex-col bg-[#090d16] text-gray-100">
       <Navbar onOpenAddModal={() => setIsAddModalOpen(true)} />
 
-      <main className="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-6">
+      <main className="flex-1 w-full px-4 py-4 space-y-4">
         {/* Top Title & View Filter Tabs */}
-        <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-4 border-b border-gray-800/80">
+        <div className="space-y-3 pb-3 border-b border-gray-800/80">
           <div>
-            <h1 className="text-2xl font-bold tracking-tight text-white flex items-center gap-2">
-              <Bookmark className="w-6 h-6 text-indigo-400" />
-              <span>Bookmark Vault</span>
+            <h1 className="text-xl font-bold tracking-tight text-white flex items-center gap-2">
+              <Bookmark className="w-5 h-5 text-indigo-400" />
+              <span>Vault Library</span>
             </h1>
-            <p className="text-xs text-gray-400 mt-0.5">
-              Browse, filter, and organize your saved links.
-            </p>
+            <p className="text-[11px] text-gray-400">Filter and manage saved links.</p>
           </div>
 
           {/* Filter Tabs */}
-          <div className="flex items-center gap-1.5 p-1 bg-gray-900/90 rounded-xl border border-gray-800 self-start md:self-auto">
+          <div className="flex items-center justify-between p-1 bg-gray-900/90 rounded-xl border border-gray-800">
             <button
               type="button"
               onClick={() => setActiveTab('all')}
-              className={`flex items-center gap-2 px-4 py-2 rounded-lg text-xs font-semibold transition-all ${
+              className={`flex-1 flex items-center justify-center gap-1.5 py-1.5 rounded-lg text-xs font-semibold transition-all ${
                 activeTab === 'all'
-                  ? 'bg-indigo-600/30 text-indigo-300 border border-indigo-500/40 shadow-sm'
-                  : 'text-gray-400 hover:text-white hover:bg-gray-800/60'
+                  ? 'bg-indigo-600/30 text-indigo-300 border border-indigo-500/40'
+                  : 'text-gray-400 hover:text-white'
               }`}
             >
               <Bookmark className="w-3.5 h-3.5" />
-              <span>All Bookmarks</span>
+              <span>All</span>
             </button>
 
             <button
               type="button"
               onClick={() => setActiveTab('favorites')}
-              className={`flex items-center gap-2 px-4 py-2 rounded-lg text-xs font-semibold transition-all ${
+              className={`flex-1 flex items-center justify-center gap-1.5 py-1.5 rounded-lg text-xs font-semibold transition-all ${
                 activeTab === 'favorites'
-                  ? 'bg-amber-500/20 text-amber-300 border border-amber-500/30 shadow-sm'
-                  : 'text-gray-400 hover:text-white hover:bg-gray-800/60'
+                  ? 'bg-amber-500/20 text-amber-300 border border-amber-500/30'
+                  : 'text-gray-400 hover:text-white'
               }`}
             >
               <Star className="w-3.5 h-3.5 fill-amber-400/30" />
@@ -133,10 +131,10 @@ export default function BookmarksVaultPage() {
             <button
               type="button"
               onClick={() => setActiveTab('archived')}
-              className={`flex items-center gap-2 px-4 py-2 rounded-lg text-xs font-semibold transition-all ${
+              className={`flex-1 flex items-center justify-center gap-1.5 py-1.5 rounded-lg text-xs font-semibold transition-all ${
                 activeTab === 'archived'
-                  ? 'bg-purple-500/20 text-purple-300 border border-purple-500/30 shadow-sm'
-                  : 'text-gray-400 hover:text-white hover:bg-gray-800/60'
+                  ? 'bg-purple-500/20 text-purple-300 border border-purple-500/30'
+                  : 'text-gray-400 hover:text-white'
               }`}
             >
               <Archive className="w-3.5 h-3.5" />
@@ -146,7 +144,7 @@ export default function BookmarksVaultPage() {
         </div>
 
         {/* Search Bar & Tag Bar */}
-        <div className="space-y-3">
+        <div className="space-y-2.5">
           <SearchBar
             value={searchQuery}
             onChange={setSearchQuery}
@@ -155,52 +153,46 @@ export default function BookmarksVaultPage() {
           />
 
           {allTags.length > 0 && (
-            <div className="flex items-center gap-2 flex-wrap">
-              <span className="text-xs text-gray-500 font-medium">Filter by tag:</span>
-              {allTags.map((tag) => (
-                <TagChip
-                  key={tag}
-                  name={tag}
-                  active={selectedTag === tag}
-                  onClick={() => setSelectedTag(selectedTag === tag ? undefined : tag)}
-                />
-              ))}
+            <div className="flex items-center gap-1 overflow-x-auto pb-1 scrollbar-none">
+              <span className="text-[11px] text-gray-500 font-medium shrink-0">Tags:</span>
+              <div className="flex items-center gap-1 flex-nowrap">
+                {allTags.map((tag) => (
+                  <TagChip
+                    key={tag}
+                    name={tag}
+                    active={selectedTag === tag}
+                    onClick={() => setSelectedTag(selectedTag === tag ? undefined : tag)}
+                  />
+                ))}
+              </div>
             </div>
           )}
         </div>
 
         {/* Cards Grid */}
         {loading ? (
-          <div className="py-24 flex flex-col items-center justify-center text-gray-400 space-y-3">
-            <Loader2 className="w-8 h-8 animate-spin text-indigo-500" />
-            <p className="text-sm">Fetching bookmarks...</p>
+          <div className="py-20 flex flex-col items-center justify-center text-gray-400 space-y-2">
+            <Loader2 className="w-6 h-6 animate-spin text-indigo-500" />
+            <p className="text-xs">Loading...</p>
           </div>
         ) : bookmarks.length === 0 ? (
-          <div className="py-20 px-6 text-center border-2 border-dashed border-gray-800/80 rounded-3xl bg-gray-900/30 space-y-4">
-            <div className="w-12 h-12 rounded-2xl bg-gray-800 border border-gray-700 text-gray-400 flex items-center justify-center mx-auto">
-              <SlidersHorizontal className="w-6 h-6" />
+          <div className="py-16 px-4 text-center border border-dashed border-gray-800/80 rounded-2xl bg-gray-900/30 space-y-3">
+            <div className="w-10 h-10 rounded-xl bg-gray-800 border border-gray-700 text-gray-400 flex items-center justify-center mx-auto">
+              <SlidersHorizontal className="w-5 h-5" />
             </div>
-            <div className="max-w-md mx-auto space-y-1">
-              <h3 className="text-base font-bold text-white">No items found</h3>
+            <div className="space-y-1">
+              <h3 className="text-sm font-bold text-white">No items found</h3>
               <p className="text-xs text-gray-400">
                 {activeTab === 'favorites'
-                  ? 'No favorite bookmarks yet. Click the star icon on any card to add it to favorites!'
+                  ? 'No favorite bookmarks yet.'
                   : activeTab === 'archived'
-                  ? 'No archived bookmarks found.'
-                  : 'No bookmarks match your search filters.'}
+                  ? 'No archived items.'
+                  : 'No bookmarks match your search.'}
               </p>
             </div>
-            <button
-              type="button"
-              onClick={() => setIsAddModalOpen(true)}
-              className="inline-flex items-center gap-2 px-4 py-2 text-xs font-bold text-white bg-indigo-600 hover:bg-indigo-500 rounded-xl transition-all"
-            >
-              <Plus className="w-4 h-4" />
-              <span>Add Bookmark</span>
-            </button>
           </div>
         ) : (
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+          <div className="grid grid-cols-1 gap-3">
             {bookmarks.map((bookmark) => (
               <BookmarkCard
                 key={bookmark.id}

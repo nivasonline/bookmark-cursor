@@ -3,7 +3,7 @@
 import React from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { Bookmark, LayoutDashboard, Star, Archive, Plus } from 'lucide-react';
+import { Bookmark, LayoutDashboard, Star, Archive, Plus, Search, Smartphone } from 'lucide-react';
 
 interface NavbarProps {
   onOpenAddModal: () => void;
@@ -13,60 +13,71 @@ export function Navbar({ onOpenAddModal }: NavbarProps) {
   const pathname = usePathname();
 
   const navLinks = [
-    { name: 'Dashboard', href: '/', icon: LayoutDashboard },
+    { name: 'Home', href: '/', icon: LayoutDashboard },
     { name: 'Vault', href: '/bookmarks', icon: Bookmark },
   ];
 
   return (
-    <header className="sticky top-0 z-40 w-full border-b border-gray-800/80 bg-gray-950/80 backdrop-blur-xl">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
-        {/* Brand Logo */}
-        <Link href="/" className="flex items-center gap-2.5 group">
-          <div className="w-9 h-9 rounded-xl bg-gradient-to-tr from-indigo-600 to-violet-500 flex items-center justify-center shadow-lg shadow-indigo-500/25 group-hover:scale-105 transition-transform">
-            <Bookmark className="w-5 h-5 text-white" />
-          </div>
-          <div>
-            <span className="font-bold text-base tracking-tight text-white group-hover:text-indigo-300 transition-colors">
-              Bookmark Vault
-            </span>
-            <span className="block text-[10px] text-indigo-400 font-semibold tracking-widest uppercase">
-              MVP Phase 1
-            </span>
-          </div>
-        </Link>
+    <>
+      {/* Mobile App Top Header Bar */}
+      <header className="sticky top-0 z-40 w-full border-b border-gray-800/80 bg-gray-950/90 backdrop-blur-xl">
+        <div className="px-4 h-14 flex items-center justify-between">
+          <Link href="/" className="flex items-center gap-2">
+            <div className="w-8 h-8 rounded-xl bg-gradient-to-tr from-indigo-600 to-violet-500 flex items-center justify-center shadow-lg shadow-indigo-500/25">
+              <Bookmark className="w-4 h-4 text-white" />
+            </div>
+            <div>
+              <span className="font-bold text-sm text-white tracking-tight">Bookmark Vault</span>
+              <span className="block text-[9px] text-indigo-400 font-semibold uppercase tracking-wider">Mobile App</span>
+            </div>
+          </Link>
 
-        {/* Center Navigation Links */}
-        <nav className="flex items-center gap-1 bg-gray-900/90 p-1 rounded-xl border border-gray-800/80">
-          {navLinks.map((link) => {
-            const Icon = link.icon;
-            const isActive = pathname === link.href;
-            return (
-              <Link
-                key={link.href}
-                href={link.href}
-                className={`flex items-center gap-2 px-3.5 py-1.5 rounded-lg text-xs font-semibold transition-all ${
-                  isActive
-                    ? 'bg-indigo-600/30 text-indigo-300 border border-indigo-500/40 shadow-sm shadow-indigo-500/10'
-                    : 'text-gray-400 hover:text-gray-200 hover:bg-gray-800/60'
-                }`}
-              >
-                <Icon className="w-3.5 h-3.5" />
-                <span>{link.name}</span>
-              </Link>
-            );
-          })}
-        </nav>
+          <button
+            type="button"
+            onClick={onOpenAddModal}
+            className="flex items-center gap-1.5 px-3 py-1.5 text-xs font-bold text-white bg-indigo-600 hover:bg-indigo-500 rounded-xl shadow-md shadow-indigo-600/30 transition-all active:scale-95"
+          >
+            <Plus className="w-4 h-4" />
+            <span>Add Link</span>
+          </button>
+        </div>
+      </header>
 
-        {/* Right CTA Button */}
-        <button
-          type="button"
-          onClick={onOpenAddModal}
-          className="inline-flex items-center gap-2 px-4 py-2 text-xs font-bold text-white bg-indigo-600 hover:bg-indigo-500 rounded-xl shadow-lg shadow-indigo-600/30 hover:shadow-indigo-500/40 transition-all hover:scale-102 active:scale-98"
-        >
-          <Plus className="w-4 h-4" />
-          <span>Add Bookmark</span>
-        </button>
-      </div>
-    </header>
+      {/* Mobile App Bottom Navigation Bar */}
+      <nav className="fixed bottom-0 left-0 right-0 z-40 max-w-md mx-auto bg-gray-950/95 border-t border-gray-800/90 backdrop-blur-2xl px-6 py-2">
+        <div className="flex items-center justify-around relative">
+          <Link
+            href="/"
+            className={`flex flex-col items-center gap-1 py-1 px-3 rounded-xl transition-all ${
+              pathname === '/' ? 'text-indigo-400 font-bold' : 'text-gray-400 hover:text-gray-200'
+            }`}
+          >
+            <LayoutDashboard className="w-5 h-5" />
+            <span className="text-[10px]">Home</span>
+          </Link>
+
+          {/* Center Elevated Floating Add Button */}
+          <button
+            type="button"
+            onClick={onOpenAddModal}
+            className="-mt-5 w-12 h-12 rounded-full bg-gradient-to-tr from-indigo-600 to-violet-500 text-white flex items-center justify-center shadow-xl shadow-indigo-600/40 hover:scale-105 active:scale-95 transition-transform border-4 border-[#090d16]"
+            title="Add New Bookmark"
+          >
+            <Plus className="w-6 h-6 stroke-[3]" />
+          </button>
+
+          <Link
+            href="/bookmarks"
+            className={`flex flex-col items-center gap-1 py-1 px-3 rounded-xl transition-all ${
+              pathname === '/bookmarks' ? 'text-indigo-400 font-bold' : 'text-gray-400 hover:text-gray-200'
+            }`}
+          >
+            <Bookmark className="w-5 h-5" />
+            <span className="text-[10px]">Vault</span>
+          </Link>
+        </div>
+      </nav>
+    </>
   );
 }
+
